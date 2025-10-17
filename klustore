@@ -1,0 +1,120 @@
+import React, { useState } from "react";
+
+const products = [
+  {
+    id: 1,
+    name: "KL University Hoodie",
+    price: "$25",
+    shortDesc: "Comfortable and warm hoodie",
+    fullDesc: "This KL University hoodie is made of 100% cotton, providing maximum comfort and warmth during chilly days. Available in all sizes.",
+    image: "https://via.placeholder.com/300x200?text=KL+University+Hoodie"
+  },
+  {
+    id: 2,
+    name: "KL University Backpack",
+    price: "$45",
+    shortDesc: "Durable backpack for everyday use",
+    fullDesc: "A spacious and durable backpack featuring KL University branding. Perfect for carrying books, laptops, and essentials.",
+    image: "https://via.placeholder.com/300x200?text=KL+University+Backpack"
+  },
+  {
+    id: 3,
+    name: "KL University Mug",
+    price: "$10",
+    shortDesc: "Ceramic mug with university logo",
+    fullDesc: "Enjoy your morning coffee with this ceramic mug featuring the KL University logo. Microwave and dishwasher safe.",
+    image: "https://via.placeholder.com/300x200?text=KL+University+Mug"
+  }
+];
+
+export default function ProductList() {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const openPopup = (product) => {
+    setSelectedProduct(product);
+  };
+
+  const closePopup = () => {
+    setSelectedProduct(null);
+  };
+
+  return (
+    <>
+      <h2>KL University Online Store</h2>
+      <ul style={{ listStyle: "none", padding: 0 }}>
+        {products.map((product) => (
+          <li
+            key={product.id}
+            onClick={() => openPopup(product)}
+            style={{
+              border: "1px solid #ccc",
+              marginBottom: "10px",
+              padding: "10px",
+              cursor: "pointer",
+              borderRadius: "5px",
+              maxWidth: "400px"
+            }}
+          >
+            <strong>{product.name}</strong> - <em>{product.price}</em>
+            <p>{product.shortDesc}</p>
+          </li>
+        ))}
+      </ul>
+
+      {selectedProduct && (
+        <div style={overlayStyles}>
+          <div style={popupStyles}>
+            <button onClick={closePopup} style={closeBtnStyles}>
+              &times;
+            </button>
+            <h3>{selectedProduct.name}</h3>
+            <img
+              src={selectedProduct.image}
+              alt={selectedProduct.name}
+              style={{ width: "100%", borderRadius: "5px" }}
+            />
+            <p><strong>Price:</strong> {selectedProduct.price}</p>
+            <p>{selectedProduct.fullDesc}</p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+const overlayStyles = {
+  position: "fixed",
+  top: 0,
+  left: 0,
+  width: "100vw",
+  height: "100vh",
+  backgroundColor: "rgba(0,0,0,0.6)",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  zIndex: 1000
+};
+
+const popupStyles = {
+  backgroundColor: "#fff",
+  padding: "20px",
+  borderRadius: "8px",
+  maxWidth: "500px",
+  width: "90%",
+  position: "relative",
+  boxShadow: "0 5px 15px rgba(0,0,0,0.3)",
+  maxHeight: "80vh",
+  overflowY: "auto"
+};
+
+const closeBtnStyles = {
+  position: "absolute",
+  top: "10px",
+  right: "15px",
+  fontSize: "24px",
+  border: "none",
+  background: "none",
+  cursor: "pointer",
+  fontWeight: "bold",
+  color: "#555"
+};
